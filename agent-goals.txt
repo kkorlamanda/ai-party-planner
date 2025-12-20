@@ -1,0 +1,8 @@
+The project should be modified to use Agents. Below are some high level goals for the project:
+
+1. Use Agents to handle the party planning and design process.
+2. Agent -1: Chat window agent should take the user input and generate a plan for the party using the existing LLM integration.
+3. Agent -2: LLM Output from chat agent should be parsed and passed to the next agent which is going to figure out the Decorations products for each of the recommendations from major sites like Amazon, Walmart, Target, Sams Club, BJs, Costco, Party City, Dollar Tree, Dollar General, to name a few. Sky is the limit here.
+4. Agent -3: Able to figure out Venue, Music & Entertainment, Food and Beverages options for the party based on the user's preferences and budget and location.
+5. Agent -4: Should generate AI visuals based on the Decoration products suggestions by the previous agent. Use images from the retailers as input to generate a party image comprising of all these products.
+6. Agent -5: Able to figure out the final plan for the party based on the user's preferences and budget and location.

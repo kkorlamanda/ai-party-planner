@@ -1,0 +1,6 @@
+backend/venv/
+frontend/node_modules/
+agent-dashboard/node_modules/
+backend/generated_images/
+backend/test_images/
+party_planner.db

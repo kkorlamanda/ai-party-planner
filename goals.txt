@@ -1,0 +1,68 @@
+This App is to show party planning and design based on the user's budget and preferences.
+
+Technical Features:
+- Web App will have to be built on top of this Project hence it should have Web App API design.
+- Future Mobile App will have to be built on top of this Project hence it should have Mobile App both IOS and Android compatible API design.
+- Web App should be able to connect to ChatGPT or Gemini or any other AI service to get the party planning and design based on the users budget and preferences.
+- Web App should show the party planning and design in a user-friendly way.
+- Web App should have a feature to save the party planning and design.
+- Web App should have a feature to share the party planning and design.
+- Web App should have a feature to rate the party planning and design.
+- Web App should have a feature to comment on the party planning and design.
+- Web App should have a feature to like the party planning and design.
+- Web App should have a feature to save the party planning and design to a file.
+- Web App should have a feature to share the party planning and design to a file.
+- Web App should have a feature to rate the party planning and design to a file.
+- Web App should have a feature to comment on the party planning and design to a file.
+- Web App should have a feature to like the party planning and design to a file.
+- Web App should have a feature to save the party planning and design to a database.
+- Web App should have a feature to share the party planning and design to a database.
+- Web App should have a feature to rate the party planning and design to a database.
+- Web App should have a feature to comment on the party planning and design to a database.
+- Web App should have a feature to like the party planning and design to a database.
+- Web App Should be Responsive and Mobile Friendly.
+- Web App should be built on Open Source Technologies.
+- Web App should be built using Agent based AI.
+- Web App should be built using Open Source AI Models.
+- Create Screens for Web App and Mobile App.
+- Create API for Web App and Mobile App.
+- Create Database for Web App and Mobile App.
+- Create File Storage for Web App and Mobile App.
+
+
+User Features:
+- Open a screen which contain a Chat Window asking for user party details and preferences - Like ChatGPT screen.
+- Web App should be able to generate images for the party planning and design using AI integration.
+- Web App should be able to create a 360 view of the party planning and design using AI integration.
+- Web App should be able to take inputs for number of rooms in the Party and generate plan for each room.
+- Web App should be able to take inputs for number of guests and tables in the Party and generate plan for each table using AI integration.
+- There should be user Login and Registration feature.
+- App should be able to suggest Products based on the user's preferences and budget and location.
+- App should be able to suggest Services based on the user's preferences and budget and location.
+- App should be able to suggest Venues based on the user's preferences and budget and location.  
+- App should be able to suggest Decorations based on the user's preferences and budget and location.
+- App should be able to suggest Food and Beverages based on the user's preferences and budget and location.
+- App should be able to suggest Music and Entertainment based on the user's preferences and budget and location.
+- App should be able to do a search using AI integration on various platforms and pull the results and show to the user.
+- App should be able to register to promotions account and show the promotions to the user.
+- App should be able to find coupons and show to the user.
+
+Future Features:
+- User Login check as soon as user enters a some details in the chat window, first check if user is logged in or not. If not, ask for login and provide options to register using Facebook, Google or Apple
+
+
+Sprint-3 Feature Refinements:
+- Landing Page should be a simple chat window, it should be in the middle of the page. Remove all other elements Like current plan, AI generated Visuals, Room Planning and suggestions.
+- Track the current request in an object with all the details and important information of the request that are entered in the chat window, this will be used to generate the plan for the party. Which includes
+    - Theme -Very Important
+    - Budget -Very Important
+    - Location - Try to pull it from the user's device location if available
+    - Number of Rooms - optional
+    - Number of Tables - optional
+    - Number of Guests - optional
+    - Preferences - optional
+- The request object will serve as an important context for the whole operation and the next set of generations/suggestions.
+- Left Navigation should have options to track the Current plan.
+- Inside the Current plan, it should show an option to generate AI Visuals, Room Planning
+- As soon as the user enters the request, the user will be redirected to the Current plan page.
+- Current plan should be able to present the response from the chat window in extremenly nice presentation, as AI is simply generating a lot of information, it should categorize the information and present it in a very nice way.
