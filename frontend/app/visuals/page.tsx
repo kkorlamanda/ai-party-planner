@@ -1,11 +1,11 @@
 "use client";
 
-import Sidebar from "@/components/Sidebar";
+import TopNavigation from "@/components/TopNavigation";
 import ImageGallery from "@/components/ImageGallery";
 
 export default function VisualsPage() {
     return (
-        <Sidebar>
+        <TopNavigation>
             <div className="p-8">
                 <div className="mb-8">
                     <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">AI-Generated Visuals</h1>
@@ -14,6 +14,6 @@ export default function VisualsPage() {
 
                 <ImageGallery planId={1} />
             </div>
-        </Sidebar>
+        </TopNavigation>
     );
 }

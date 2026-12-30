@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Sidebar from "@/components/Sidebar";
+import TopNavigation from "@/components/TopNavigation";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, Users, DollarSign, Eye, Edit, Trash2, Share2 } from "lucide-react";
@@ -74,7 +74,7 @@ export default function HistoryPage() {
     };
 
     return (
-        <Sidebar>
+        <TopNavigation>
             <div className="p-8">
                 <div className="mb-8">
                     <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">My Party Plans</h1>
@@ -137,8 +137,8 @@ export default function HistoryPage() {
                                             )}
                                         </div>
                                         <span className={`px-2 py-1 rounded-full text-xs ${plan.status === "completed"
-                                                ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
-                                                : "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+                                            ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                                            : "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
                                             }`}>
                                             {plan.status}
                                         </span>
@@ -189,6 +189,6 @@ export default function HistoryPage() {
                     </div>
                 )}
             </div>
-        </Sidebar>
+        </TopNavigation>
     );
 }

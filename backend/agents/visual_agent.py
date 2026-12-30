@@ -181,32 +181,28 @@ class VisualGenerationAgent(BaseAgent):
         venue: str
     ) -> List[Dict[str, str]]:
         """
-        Create prompts for different types of visualizations.
+        Create structured prompts for Venue and Food visualizations.
         """
         prompts = []
         
-        # 1. Full party scene
+        # 1. Venue Image: No people, decorations, lighting, tables
         prompts.append({
-            "type": "full_scene",
-            "prompt": f"""A beautiful {theme}-themed party setup in {venue}. 
-The scene includes {products}. 
-The space is decorated for {num_guests} guests with tables, chairs, and festive atmosphere. 
-Professional event photography style, well-lit, vibrant colors, wide angle view."""
+            "type": "venue_view",
+            "prompt": f"""Professional interior design photography of a party venue prepared for a {theme} event. 
+There are NO PEOPLE in the scene. 
+The room is empty but fully decorated with {products}. 
+Soft ambient lighting, elegant table arrangements for {num_guests} guests, architectural view, wide angle shot. 
+High end event photography, clean, symmetrical composition."""
         })
         
-        # 2. Table setting close-up
+        # 2. Food Image: Themed cake, cupcakes, dessert table
         prompts.append({
-            "type": "table_setting",
-            "prompt": f"""Close-up view of a beautifully decorated party table with {theme} theme. 
-Features elegant table settings with {products}. 
-Professional food photography style, shallow depth of field, warm lighting."""
-        })
-        
-        # 3. Decoration detail
-        prompts.append({
-            "type": "decoration_detail",
-            "prompt": f"""Detailed view of {theme}-themed party decorations including {products}. 
-Artistic arrangement, vibrant colors, professional photography, sharp focus."""
+            "type": "food_display",
+            "prompt": f"""Close-up professional food photography of a dessert table for a {theme} party. 
+Centerpiece is a magnificent {theme}-themed cake surrounded by matching cupcakes and treats. 
+The table is beautifully arranged with decorations: {products}. 
+Shallow depth of field, delicious textures, soft lighting, vibrant colors. 
+No people, focus on the food arrangement."""
         })
         
         return prompts

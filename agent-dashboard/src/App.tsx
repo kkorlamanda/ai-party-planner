@@ -1,22 +1,25 @@
 import { useState, useEffect } from 'react';
-import { getExecutions, AgentExecution } from './api';
+import { getExecutions, type AgentExecution } from './api';
 import { Activity, CheckCircle, AlertCircle, Clock, Search, RefreshCw, LayoutDashboard } from 'lucide-react';
 
 function App() {
   const [executions, setExecutions] = useState<AgentExecution[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const fetchData = async () => {
     try {
-      setLoading(true);
+      if (executions.length === 0) setLoading(true); // Only show loading spinner on first load
       const data = await getExecutions();
       setExecutions(data);
+      setError(null);
       if (!selectedId && data.length > 0) {
         setSelectedId(data[0].execution_id);
       }
-    } catch (error) {
-      console.error('Failed to fetch executions', error);
+    } catch (err: any) {
+      console.error('Failed to fetch executions', err);
+      setError(err.message || 'Failed to load data');
     } finally {
       setLoading(false);
     }
@@ -49,16 +52,27 @@ function App() {
             </button>
           </div>
 
-          {loading && executions.length === 0 ? (
+          {error ? (
+            <div className="p-4 text-center">
+              <p className="text-red-500 text-sm mb-2">Connection Failed</p>
+              <p className="text-xs text-slate-400 mb-2">{error}</p>
+              <button onClick={fetchData} className="text-xs bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded text-slate-600">Retry</button>
+            </div>
+          ) : loading && executions.length === 0 ? (
             <div className="text-center py-8 text-slate-400">Loading...</div>
+          ) : executions.length === 0 ? (
+            <div className="text-center py-8 text-slate-400 px-4">
+              <p className="text-sm">No executions found.</p>
+              <p className="text-xs mt-2">Start a new party plan to see agents in action.</p>
+            </div>
           ) : (
             executions.map((exec) => (
               <button
                 key={exec.execution_id}
                 onClick={() => setSelectedId(exec.execution_id)}
                 className={`w-full text-left p-3 rounded-xl border transition-all ${selectedId === exec.execution_id
-                    ? 'bg-blue-50 border-blue-200 shadow-sm ring-1 ring-blue-100'
-                    : 'bg-white border-slate-100 hover:border-slate-300 hover:shadow-sm'
+                  ? 'bg-blue-50 border-blue-200 shadow-sm ring-1 ring-blue-100'
+                  : 'bg-white border-slate-100 hover:border-slate-300 hover:shadow-sm'
                   }`}
               >
                 <div className="flex justify-between items-start mb-2">
