@@ -4,3 +4,6 @@ agent-dashboard/node_modules/
 backend/generated_images/
 backend/test_images/
 party_planner.db
+.env
+.env.*
+!.env.example
